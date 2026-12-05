@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { isTeacherField, teacherOnly } from '@/lib/access'
-import { isEduMnEmail, normalizeEmail } from '@/lib/email'
+import { isAllowedEmail, normalizeEmail } from '@/lib/email'
 import { sessionStrategy } from '@/lib/session-strategy'
 
 export const Users: CollectionConfig = {
@@ -23,7 +23,7 @@ export const Users: CollectionConfig = {
       unique: true,
       index: true,
       hooks: { beforeValidate: [({ value }) => (typeof value === 'string' ? normalizeEmail(value) : value)] },
-      validate: (v: unknown) => (typeof v === 'string' && isEduMnEmail(normalizeEmail(v))) || 'edu.mn имэйл байх ёстой',
+      validate: (v: unknown) => (typeof v === 'string' && isAllowedEmail(normalizeEmail(v))) || 'edu.mn имэйл байх ёстой',
     },
     { name: 'name', type: 'text', required: true },
     {
